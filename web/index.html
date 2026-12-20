@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Murmur turns silent mouth movements into typed English on your Mac. Try lip reading in your browser or download the menu bar app for Apple silicon.">
+<meta name="theme-color" content="#f8f8f4">
+<title>Murmur — Silent dictation for Mac</title>
+<link rel="icon" href="../src/visuals/murmur.svg">
+<link rel="preload" as="font" type="font/woff2" href="../src/visuals/geist.woff2" crossorigin>
+<link rel="stylesheet" href="../src/visuals/type.css">
+<link rel="stylesheet" href="/web/page.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.1 1.1c0 1.4-.5 2.6-1.4 3.6-.9 1-2.3 1.8-3.6 1.7-.2-1.3.5-2.7 1.3-3.6.9-1 2.4-1.7 3.7-1.7Zm4.4 16.1c-.4 1.2-1 2.2-1.7 3.2-.9 1.3-1.8 2.6-3.3 2.6s-1.9-.9-3.9-.9-2.5.9-3.9.9c-1.5.1-2.6-1.4-3.5-2.7-1.9-2.6-3.3-7.6-1.4-10.8C4.7 7.8 6.5 6.7 8.4 6.7c1.5 0 2.9 1 3.8 1 .9 0 2.6-1.2 4.4-1.1.7 0 2.8.3 4.2 2.3-.1.1-2.6 1.5-2.6 4.3 0 3.3 3.2 4 3.3 4Z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 1 1 1h14q1 0 1-1v-3"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="5.5" width="14" height="13" rx="2.5"/><path d="m16 10 6-3v10l-6-3"/></symbol>
+  <symbol id="off" viewBox="0 0 24 24"><path d="M9 5.5V5a3 3 0 1 1 6 0v6.5M9 9v2.5a3 3 0 0 0 4.7 2.5M5 10v1.5a7 7 0 0 0 12 4.8M19 10v1.5c0 .6 0 1.1-.2 1.7M12 18.5V22m-3 0h6M2 2l20 20"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8.5 3.5V11c0 5-3.8 8.4-8.5 11-4.7-2.6-8.5-6-8.5-11V5.5ZM8 12l2.5 2.5L16 9"/></symbol>
+  <symbol id="type" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M6 12h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M9 15.5h6"/></symbol>
+  <symbol id="copyGlyph" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15 8V6q0-3-3-3H6Q3 3 3 6v6q0 3 3 3h2"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+  <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3M3 16v3q0 2 2 2h3m8 0h3q2 0 2-2v-3M6 12h12"/></symbol>
+</svg>
+<header id="top">
+  <a class="brand" href="#top" aria-label="Murmur home"><img alt="" src="../src/visuals/murmur.svg">Murmur</a>
+  <nav id="nav" aria-label="Main navigation"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
+  <button class="compact" data-download>Download <svg><use href="#download"/></svg></button>
+  <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+<main>
+  <section class="hero">
+    <div class="art" role="img" aria-label="A halftone profile with lip tracking points over the mouth">
+      <img src="../src/visuals/profile.png" alt="" fetchpriority="high"><img class="focus" src="../src/visuals/focus.svg" alt="">
+    </div>
+    <div class="intro">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Silent dictation for Mac</p>
+      <h1>Type without<br>a sound.<span class="caret"></span></h1>
+      <p class="sub">Murmur reads your lips through your Mac’s camera and types wherever your cursor is.</p>
+      <div class="actions">
+        <button class="btn primary" data-download><svg><use href="#apple"/></svg>Download for Mac</button>
+        <button class="btn secondary" data-practice><svg><use href="#scan"/></svg>Try in browser</button>
+      </div>
+      <p class="specs">Apple silicon · macOS 14 or later</p>
+    </div>
+  </section>
+  <ul class="highlights">
+    <li><svg><use href="#off"/></svg><div><b>Mic stays off</b><p>Just mouth the words.</p></div></li>
+    <li><svg><use href="#type"/></svg><div><b>Direct typing</b><p>From notes to email drafts.</p></div></li>
+    <li><svg><use href="#shield"/></svg><div><b>Private by design</b><p>Video stays on your device.</p></div></li>
+  </ul>
+  <section id="how" class="spread">
+    <div class="explain">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><button aria-pressed="true"><span>01</span>Start Murmur</button><p>Open Murmur from your menu bar and download the English model once. Allow camera access and try Practice mode.</p></li>
+        <li><button aria-pressed="false"><span>02</span>Choose where to type</button><p>Turn on Direct typing and grant Accessibility access. Click in an editable field, then press Control + Option + M to start.</p></li>
+        <li><button aria-pressed="false"><span>03</span>Mouth a phrase</button><p>Look toward the camera. Mouth a short phrase and pause to insert it. Check the result before sending. Press the shortcut again to stop.</p></li>
+      </ol>
+    </div>
+    <figure id="example">
+      <img src="/web/setup.png" alt="The Mac app’s English model download screen" width="432" height="586" loading="lazy">
+      <figcaption>Mac app preview</figcaption>
+    </figure>
+  </section>
+  <section id="privacy" class="spread">
+    <h2>What stays<br>on your Mac<span>.</span></h2>
+    <div class="details">
+      <p>After setup, Murmur can run offline. It processes video in memory and never turns on your microphone.</p>
+      <p>The panel keeps your last phrase until you clear it, replace it, lock your Mac or quit. Corrections you save stay on the device. Text inserted into another app follows that app’s privacy settings.</p>
+      <a href="https://github.com/dmatt/murmur-mac">View source on GitHub <svg><use href="#download"/></svg></a>
+    </div>
+  </section>
+  <section id="faq" class="spread">
+    <h2>Questions</h2>
+    <div class="answers">
+      <details><summary>How accurate is silent dictation?</summary><p>Murmur is experimental. Many words look alike on the lips. Face the camera in even light, use short phrases and review the text. The pencil beside the last phrase lets you save a correction for next time.</p></details>
+      <details><summary>Does it work in every text field?</summary><p>The Mac app can edit standard fields that support macOS Accessibility. If focus changes or Murmur detects a secure field, it holds the phrase for review. Some web editors, terminals and remote desktops won’t accept direct typing.</p></details>
+      <details><summary>Can I use Murmur for work?</summary><p>The current English model is limited to research and non-commercial use. It cannot be used for commercial work. <a href="https://huggingface.co/eschmechel/auto-avsr-lrs3-vsr-int8-onnx" target="_blank" rel="noreferrer">Read the model terms</a>.</p></details>
+      <details><summary>What does the browser version do?</summary><p>Practice reads a phrase using your camera and displays the text in this tab. It needs a recent desktop browser and a 203 MB model download. Only the Mac app can type into other apps or keep working in the menu bar.</p></details>
+      <details><summary>How do I pause or quit?</summary><p>Press Control + Option + M to pause, or right-click the lips in your menu bar and choose Pause or Quit. Closing the panel hides it and keeps your session running.</p></details>
+    </div>
+  </section>
+</main>
+<footer><a class="brand" href="#top"><img alt="" src="../src/visuals/murmur.svg">Murmur</a><span>English · Research and non-commercial use only</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="get" aria-labelledby="get-title">
+  <div class="dialogTop"><img src="../src/visuals/murmur.svg" alt=""><button class="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+  <h2 id="get-title">Murmur for Mac</h2>
+  <p>For Apple silicon Macs with macOS 14 or later.</p>
+  <ol>
+    <li>Build Murmur using the <a href="https://github.com/dmatt/murmur-mac#install-on-a-mac">installation steps</a>. Unzip the app and move it to Applications.</li>
+    <li>This experimental build is ad hoc signed and hasn’t been notarized by Apple. If macOS blocks it, review <a href="https://support.apple.com/guide/mac-help/mh40616/mac" target="_blank" rel="noreferrer">Apple’s guidance</a> first.</li>
+    <li>Open Murmur to download the 203 MB English model. It’s for research and non-commercial use only.</li>
+  </ol>
+  <a class="btn primary" href="/Murmur-Mac.zip"><svg><use href="#apple"/></svg>Download for Mac <small>158 MB</small></a>
+</dialog>
+<dialog id="practice" aria-labelledby="practiceTitle">
+  <div class="dialogTop"><div class="brand"><img alt="" src="../src/visuals/murmur.svg">Practice</div><button class="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+  <div class="view">
+    <video autoplay playsinline muted hidden></video>
+    <div class="guide" hidden></div>
+    <div id="poster"><img alt="" src="../src/visuals/profile.png"><img alt="" src="../src/visuals/focus.svg"></div>
+    <span id="cameraBadge">Camera off</span>
+  </div>
+  <h2 id="practiceTitle">Try silent dictation</h2>
+  <p id="instructions" aria-live="polite">Download the English model to read lips in this tab. Your camera stays off until you start. For research and non-commercial use only.</p>
+  <div id="output" hidden><button id="copy" aria-label="Copy last phrase"><svg><use href="#copyGlyph"/></svg></button><p id="phrase" aria-live="polite"></p></div>
+  <progress max="100" id="progress" hidden></progress>
+  <button id="begin" class="btn primary"></button>
+  <p id="practiceNote">Video stays on this device. Your microphone stays off.</p>
+</dialog>
+<script src="/web/page.mjs" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254">
+<g fill="none" stroke="#ff4a27">
+  <path d="M293 464v-53h53M699 411h53v53M752 773v53h-53M346 826h-53v-53" stroke-width="5"/>
+  <path stroke-linejoin="round" stroke-width="2.25" d="M361 509 397 470 468 491 545 536 618 595 686 645 614 701 535 751 457 790 397 786 376 739 401 688 455 645 411 610Z M455 645 513 642 597 643 686 645 598 615 511 591 441 586 411 610"/>
+</g>
+<g fill="#ff4a27">
+ <circle cx="361" cy="509" r="8"/><circle cx="397" cy="470" r="8"/><circle cx="468" cy="491" r="8"/><circle cx="545" cy="536" r="8"/><circle cx="618" cy="595" r="8"/><circle cx="686" cy="645" r="8"/><circle cx="614" cy="701" r="8"/><circle cx="535" cy="751" r="8"/><circle cx="457" cy="790" r="8"/><circle cx="397" cy="786" r="8"/><circle cx="376" cy="739" r="8"/><circle cx="401" cy="688" r="8"/><circle cx="455" cy="645" r="8"/><circle cx="411" cy="610" r="8"/><circle cx="513" cy="642" r="6"/><circle cx="597" cy="643" r="6"/><circle cx="598" cy="615" r="6"/><circle cx="511" cy="591" r="6"/><circle cx="441" cy="586" r="6"/>
+</g>
+</svg>

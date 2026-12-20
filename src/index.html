@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Murmur</title>
+  <link rel="stylesheet" href="visuals/type.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h7m5 0h6M3 17h4m5 0h9"/><circle cx="12.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></symbol>
+    <symbol id="start" viewBox="0 0 24 24"><path d="M3 8V6a3 3 0 0 1 3-3h2m8 0h2a3 3 0 0 1 3 3v2M3 16v2a3 3 0 0 0 3 3h2m8 0h2a3 3 0 0 0 3-3v-2M7 12q5-4 10 0-5 6-10 0Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M6 12h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M9 15.5h6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M15 8V6q0-3-3-3H6Q3 3 3 6v6q0 3 3 3h2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="model" viewBox="0 0 24 24"><path d="M3 17h18v1q0 2-2 2H5q-2 0-2-2ZM5 17V6q0-2 2-2h10q2 0 2 2v11"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4ZM14 6l4 4"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h10"/></symbol>
+  </svg>
+  <main id="home" class="onboarding">
+    <header>
+      <div class="brand"><img alt="" src="visuals/murmur.svg">Murmur</div>
+      <div class="spacer"></div>
+      <button class="icon" id="settingsButton" title="Settings" aria-label="Settings"><svg><use href="#tune"/></svg></button>
+      <button class="icon" id="hide" aria-label="Hide in menu bar" title="Hide in menu bar  ⌘W"><svg><use href="#close"/></svg></button>
+    </header>
+    <section class="cover" aria-hidden="true">
+      <img alt="" src="visuals/profile.png">
+      <img alt="" src="visuals/focus.svg">
+    </section>
+    <div class="modes">
+      <label title="Switch between direct typing and practice">
+        <input type="checkbox" role="switch" aria-label="Direct typing" id="direct">
+        <span><svg><use href="#keyboard"/></svg>Direct typing</span>
+        <span><svg><use href="#start"/></svg>Practice</span>
+      </label>
+    </div>
+    <div id="stage">
+      <canvas id="mesh" aria-hidden="true"></canvas>
+      <div id="monitor" hidden>
+        <video id="video" playsinline autoplay muted></video>
+        <div class="guide"></div>
+      </div>
+      <div id="badge"><i></i><span>Camera off</span></div>
+      <button class="icon" id="preview" hidden title="Show camera" aria-label="Show camera"><svg><use href="#eye"/></svg></button>
+    </div>
+    <section class="status" aria-live="polite">
+      <h1 id="title">Type without a sound.</h1>
+      <p id="hint">Mouth a phrase and pause. Murmur reads your lips and types wherever your cursor is.</p>
+    </section>
+    <section id="privacy">
+      <svg><use href="#lock"/></svg>Video stays on your Mac. No microphone needed.
+    </section>
+    <section id="review" hidden>
+      <div class="row">
+        <strong id="resultTitle">Last phrase</strong>
+        <div class="spacer"></div>
+        <button class="icon small" id="teach" title="Save a correction" aria-label="Save a correction"><svg><use href="#edit"/></svg></button>
+        <button class="icon small" id="copyButton" title="Copy phrase" aria-label="Copy phrase"><svg><use href="#copy"/></svg></button>
+        <button class="icon small" id="clear" title="Clear phrase" aria-label="Clear phrase"><svg><use href="#close"/></svg></button>
+      </div>
+      <div id="phrase" aria-live="polite">Your words will appear here.</div>
+    </section>
+    <div class="bottom">
+      <button class="primary" id="cta" disabled>
+        <progress id="bar" max="100" value="0" hidden></progress>
+        <svg id="ctaIcon"><use href="#down"/></svg><span id="ctaText">Getting ready…</span>
+        <span id="suffix"></span>
+      </button>
+      <p class="terms">English model for research and non-commercial use only.</p>
+    </div>
+  </main>
+  <main id="settings" hidden>
+    <header>
+      <button class="icon" id="backButton" aria-label="Back"><svg><use href="#back"/></svg></button>
+      <h2>Settings</h2>
+      <div class="spacer"></div>
+      <button class="link" id="quit">Quit Murmur</button>
+    </header>
+    <div class="inset">
+      <h3>Dictation</h3>
+      <section class="group">
+        <label>Pause length<select id="pauseTime"><option value="480">Short · 0.48s</option><option value="680">Normal · 0.68s</option><option value="980">Long · 0.98s</option></select></label>
+        <label>Lip movement<select id="sensitivity"><option value="gentle">Subtle</option><option value="balanced">Balanced</option><option value="deliberate">Deliberate</option></select></label>
+        <button class="manage" id="manage">Saved corrections <span id="count">0</span><svg><use href="#back"/></svg></button>
+        <label class="switch">Add a period<input id="period" type="checkbox"><span></span></label>
+      </section>
+      <h3>System</h3>
+      <section class="group">
+        <label>Camera<select id="camera"><option value="">System default</option></select></label>
+        <div class="permission">Accessibility<button class="link" id="access">Allow</button></div>
+        <label class="switch">Open at login with camera off<input id="login" type="checkbox"><span></span></label>
+      </section>
+      <div class="note" id="shortcutHelp"></div>
+      <p class="note">Changing these controls pauses the camera.</p>
+    </div>
+  </main>
+  <main id="corrections" hidden>
+    <header>
+      <button class="icon" id="rulesBack" aria-label="Back"><svg><use href="#back"/></svg></button>
+      <h2>Corrections</h2>
+    </header>
+    <div class="inset">
+      <p class="note">Replace words automatically in future phrases. Saved corrections stay on this Mac.</p>
+      <form id="form">
+        <label>When Murmur reads<input id="from" type="text" maxlength="100" placeholder="air drop" autocapitalize="none" required autocomplete="off"></label>
+        <label>Type instead<input id="to" type="text" maxlength="160" placeholder="AirDrop" required autocomplete="off"></label>
+        <button class="primary" id="save" type="submit">Save correction</button>
+      </form>
+      <div id="pairs"></div>
+    </div>
+  </main>
+  <script type="module" src="panel.mjs"></script>
+</body>
+</html>

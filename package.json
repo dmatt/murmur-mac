@@ -1,0 +1,25 @@
+{
+  "name": "murmur-dictation",
+  "productName": "Murmur",
+  "version": "0.2.1",
+  "private": true,
+  "description": "Silent dictation for the Mac menu bar",
+  "main": "src/main.cjs",
+  "scripts": {
+    "web": "node tools/serve.mjs",
+    "prepare": "node tools/prepare.mjs",
+    "start": "electron .",
+    "test": "node --test test/*.test.*",
+    "package": "node tools/package.mjs"
+  },
+  "dependencies": {
+    "koffi": "3.5.1",
+    "onnxruntime-node": "1.31.1"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "@mediapipe/tasks-vision": "0.10.35",
+    "electron": "45.8.2",
+    "onnxruntime-web": "1.30.0"
+  }
+}
